@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart - Noor's Boutique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #fce4ec; margin: 0; padding: 40px; text-align: center; }
+        h1 { font-family: 'Dancing Script', cursive; color: #ad1457; font-size: 3rem; }
+        .cart-box { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 20px; 
+            display: inline-block; 
+            min-width: 450px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+        }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 12px; border-bottom: 1px solid #f8bbd0; text-align: left; }
+        .total-row { font-size: 1.5rem; font-weight: bold; color: #ad1457; }
+        .btn-confirm { 
+            background: #ad1457; 
+            color: white; 
+            padding: 15px 30px; 
+            text-decoration: none; 
+            border-radius: 50px; 
+            display: inline-block; 
+            font-weight: bold;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        .btn-confirm:hover { background: #d81b60; transform: scale(1.05); }
+        .back-link { display: block; margin-top: 20px; color: #f06292; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="cart-box">
+        <h1>Your Cart</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.name }}</td>
+                    <td>${{ item.price }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>${{ "%.2f"|format(item.item_total) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <p class="total-row">Total: ${{ "%.2f"|format(total) }}</p>
+        
+        {% if items %}
+            <a href="/checkout" class="btn-confirm">Confirm Purchase 💖</a>
+        {% else %}
+            <p>Your cart is empty!</p>
+        {% endif %}
+
+        <a href="/" class="back-link">← Back to Shopping</a>
+    </div>
+</body>
+</html>
